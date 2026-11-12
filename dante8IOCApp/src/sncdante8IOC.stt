@@ -28,7 +28,7 @@ static FILE *general_path_save_file;
 
 //	Save Path File
 string output_path;
-assign output_path to "{user}:scan:filepath";
+assign output_path to "{user}_{card}_{axis}:filepath";
 monitor output_path;
 
 char name_server[40];
@@ -59,8 +59,8 @@ monitor data;
 //
 
 string temp_string;
-char full_save_path[120];
-char full_save_file[180];
+char full_save_path[256];
+char full_save_file[256];
 int k;
 //
 //

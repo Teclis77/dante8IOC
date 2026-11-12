@@ -37,9 +37,9 @@ static	int data[4096];
 # line 61 "../sncdante8IOC.stt"
 static	string temp_string;
 # line 62 "../sncdante8IOC.stt"
-static	char full_save_path[120];
+static	char full_save_path[256];
 # line 63 "../sncdante8IOC.stt"
-static	char full_save_file[180];
+static	char full_save_file[256];
 # line 64 "../sncdante8IOC.stt"
 static	int k;
 
@@ -242,7 +242,7 @@ static void seqg_action_save_data_0_export_data(SS_ID seqg_env, int seqg_trn, in
 /* Channel table */
 static seqChan seqg_chans[] = {
 	/* chName, offset, varName, varType, count, eventNum, efId, monitored, queueSize, queueIndex */
-	{"{user}:scan:filepath", (size_t)&output_path, "output_path", P_STRING, 1, 1, 0, 1, 0, 0},
+	{"{user}_{card}_{axis}:filepath", (size_t)&output_path, "output_path", P_STRING, 1, 1, 0, 1, 0, 0},
 	{"{user}_{card}_{axis}:type", (size_t)&detector_type, "detector_type", P_INT, 1, 2, 0, 1, 0, 0},
 	{"{user}_{card}_{axis}:dataout", (size_t)&name_file, "name_file", P_STRING, 1, 3, 0, 1, 0, 0},
 	{"{user}_{card}_{axis}:status", (size_t)&num_export, "num_export", P_INT, 1, 4, 0, 1, 0, 0},

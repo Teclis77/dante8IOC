@@ -82,7 +82,7 @@ record(stringin, "$(DETECT)_$(card)_$(axis):busy") {
 #
 #       Path Save
 #
-record(stringout, $(DETECT):scan:filepath) {
+record(stringout, $(DETECT)_$(card)_$(axis):filepath) {
 	field(DESC, "Output file path")
 	field(VAL, "temp/data")
 	field(PINI, "YES")
@@ -173,8 +173,19 @@ record(scalcout, "$(DETECT)_$(card)_$(axis):ready") {
 #
 record(bo, "$(DETECT)_$(card)_$(axis):reqstart") {
 	field(DESC, "Req. Acq. $(card) $(axis)")
-	field(FLNK, "$(DETECT)_$(card)_$(axis):start")
+#	field(FLNK, "$(DETECT)_$(card)_$(axis):start")
+	field(FLNK, "$(DETECT)_$(card)_$(axis):stopall")
 	field(PINI, "NO")
+}
+record(bo, "$(DETECT)_$(card)_$(axis):stopall") {
+	field(DESC, "Stop All Acquisition")
+	field(SCAN, "Passive")
+	field(DTYP, "Soft Channel")
+	field(OUT, "$(ASYNPORT):dante:StopAll PP")
+	field(ZNAM, "0")
+	field(ONAM, "1")
+	field(VAL, "0")
+	field(FLNK, "$(DETECT)_$(card)_$(axis):start")
 }
 record(bo, "$(DETECT)_$(card)_$(axis):start") {
 	field(DESC, "Start Acq. $(card) $(axis)")
