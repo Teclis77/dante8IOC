@@ -79,6 +79,14 @@ record(stringin, "$(DETECT)_$(card)_$(axis):busy") {
 	field(VAL, "1")
 	field(PINI, "YES")
 }
+#################################################
+# Caller
+#################################################
+record(stringout, "$(DETECT)_$(card)_$(axis):caller") {
+        field(DESC, "Experiment Caller")
+        field(VAL, "None")
+        field(PINI, "YES")
+}
 #
 #       Path Save
 #
